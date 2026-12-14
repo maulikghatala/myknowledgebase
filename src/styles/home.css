@@ -1,0 +1,95 @@
+.intro {
+  --width: var(--reading-width);
+  padding-top: clamp(72px, 12vh, 148px);
+}
+.intro-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--lg);
+  margin-bottom: var(--xxl);
+}
+.intro h1 { font-size: clamp(2.8rem, 5.2vw, 4.25rem); }
+.intro h1 em { font-weight: 420; }
+.intro-heading .error { grid-column: 1 / -1; }
+.add-photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sm);
+  border: 1px dashed var(--strong-rule);
+  color: var(--muted);
+  border-radius: var(--control);
+  padding: 0 var(--md);
+  min-height: 40px;
+  font-size: var(--small);
+  font-weight: 485;
+}
+.add-photo:hover { border-color: var(--muted); background: var(--paper); color: var(--ink); }
+.photo-button { position: relative; border-radius: 50%; }
+.portrait {
+  display: block;
+  width: clamp(72px, 10vw, 100px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+.photo-button span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.photo-button:hover span { background: var(--hover); }
+dialog .portrait { width: min(192px, 48vw); margin: var(--sm) auto; }
+.intro-copy {
+  color: var(--body);
+  font: 400 calc(var(--reading) + .08rem)/1.62 var(--serif);
+  text-wrap: pretty;
+}
+.intro-copy p + p { margin-top: 1em; }
+.intro-links, .profile-links, .profile-links a {
+  display: flex;
+  align-items: center;
+  gap: var(--xl);
+}
+.intro-links {
+  border-top: 1px solid var(--rule);
+  margin-top: 38px;
+  padding-top: var(--xxl);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.intro-links .primary { min-height: 42px; gap: var(--md); }
+.profile-links a {
+  font-size: var(--label);
+  font-weight: 475;
+  color: var(--body);
+  gap: var(--sm);
+  min-height: 40px;
+}
+.profile-links a svg:last-child { margin-left: -5px; color: var(--muted); }
+.profile-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .intro { padding-top: 44px; padding-bottom: 40px; }
+  .intro-heading { margin-bottom: var(--xl); }
+  .intro-copy { font-size: var(--reading); }
+  .intro-links { padding-top: var(--xl); margin-top: var(--xl); gap: var(--md); }
+}
+@media (max-width: 490px) {
+  .intro-heading { gap: var(--sm); }
+  .intro-heading h1 { font-size: clamp(2.1rem, 11.4vw, 2.8rem); }
+  .intro-heading:has(.photo-button) h1 { font-size: min(10.3vw, 2.8rem); }
+  .add-photo { width: 40px; border-radius: 50%; }
+  .add-photo span { display: none; }
+  .photo-button .portrait { width: clamp(58px, 17vw, 72px); }
+  .photo-button span { width: 24px; height: 24px; }
+  .intro-links { flex-direction: column; align-items: flex-start; }
+}
